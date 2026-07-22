@@ -1,0 +1,18 @@
+{
+  "name": "di-skills",
+  "version": "0.1.0",
+  "description": "Self-contained agent skills library. Includes ai-ui-review (UI 规范走查).",
+  "author": {
+    "name": "danna.zhang"
+  },
+  "homepage": "http://git.100credit.cn/danna.zhang/di-skills.git",
+  "repository": "http://git.100credit.cn/danna.zhang/di-skills.git",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "agent-skills",
+    "ui-review",
+    "code-review"
+  ],
+  "skills": "./skills/"
+}

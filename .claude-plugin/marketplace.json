@@ -1,0 +1,30 @@
+{
+  "$schema": "https://code.claude.com/docs/schemas/marketplace.json",
+  "name": "di-skills",
+  "description": "Self-contained agent skills library — ai-ui-review 等",
+  "version": "0.1.0",
+  "owner": {
+    "name": "danna.zhang"
+  },
+  "plugins": [
+    {
+      "name": "di-skills",
+      "source": "./",
+      "description": "Self-contained agent skills library. Includes ai-ui-review (UI 规范走查).",
+      "version": "0.1.0",
+      "author": {
+        "name": "danna.zhang"
+      },
+      "homepage": "http://git.100credit.cn/danna.zhang/di-skills.git",
+      "repository": "http://git.100credit.cn/danna.zhang/di-skills.git",
+      "license": "MIT",
+      "keywords": [
+        "skills",
+        "agent-skills",
+        "ui-review"
+      ],
+      "category": "Developer Tools",
+      "skills": "./skills/"
+    }
+  ]
+}

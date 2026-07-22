@@ -158,8 +158,8 @@ def main() -> int:
     parser.add_argument(
         "--skills-dir",
         type=Path,
-        default=Path(__file__).resolve().parent.parent,
-        help="skill 所在根目录（默认：di-skills 根目录）",
+        default=Path(__file__).resolve().parent.parent / "skills",
+        help="skill 所在根目录（默认：di-skills/skills）",
     )
     parser.add_argument(
         "--skill",
