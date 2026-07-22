@@ -30,7 +30,7 @@ di-skills/
 |-------|------|
 | **ai-ui-review** | 对前端页面/组件执行 UI 规范走查，按文案/数值/表单/布局/交互/兼容/容错/国际化逐项检查，输出结构化走查报告 |
 
-## 使用 Skill（从头开始）
+## 使用 Skill
 
 skill 是"文件夹能力单元"，要被 AI 编程工具（Cursor / Claude Code / Codex 等）使用，需要把 skill 目录放到该工具会扫描的 **skills 目录**，工具即可自动发现并按需调用。
 
@@ -50,7 +50,10 @@ Claude Code：
 
 ```bash
 # 免安装、实时生效（改源码即时反映）
-claude --plugin-dir /path/to/di-skills
+claude --plugin-dir D:/working/xxx/di-skills
+
+# 或安装本地路径
+/plugin install D:/working/xxx/di-skills
 
 # 或安装本地路径
 /plugin install /path/to/di-skills
