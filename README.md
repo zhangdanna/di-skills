@@ -17,6 +17,7 @@ di-skills/
 ├── templates/
 │   └── SKILL.md                  # 新建 skill 的模板
 ├── scripts/
+│   ├── new-skill.py              # 从模板生成新 skill
 │   └── validate-skills.py        # skill 规范校验脚本
 ├── docs/
 │   └── skill-authoring-guide.md  # 技能编写规范（含行业出处）
@@ -30,6 +31,8 @@ di-skills/
 |-------|------|
 | **ai-ui-review** | 对前端页面/组件执行 UI 规范走查，按文案/数值/表单/布局/交互/兼容/容错/国际化逐项检查，输出结构化走查报告 |
 | **fund-advisor** | 对基金/理财标的做买入·持有·卖出投研分析，结合国际形势、行业景气、基金基本面，给出带置信度/理由/风险/止盈止损的倾向结论（仅供参考，不构成投资建议） |
+| **feature-by-reference** | 参考现有模块/需求快速开发结构相似的新需求（PC 端）：分析参考模块结构、按项目约定生成文件与路由、适配接口/字段/交互差异，完成后可选转交组件提取重构 |
+| **refactor-extract** | 对项目/模块做组件提取、工具函数封装与通用逻辑（Hooks）抽象，提取前先出方案供确认；可独立使用，也是 feature-by-reference 的重构子能力 |
 
 ## 使用 Skill
 
@@ -55,9 +58,6 @@ claude --plugin-dir D:/working/xxx/di-skills
 
 # 或安装本地路径
 /plugin install D:/working/xxx/di-skills
-
-# 或安装本地路径
-/plugin install /path/to/di-skills
 ```
 
 Codex 通过 `.codex-plugin/plugin.json` 中的 `"skills": "./skills/"` 加载。
@@ -74,23 +74,44 @@ Codex 通过 `.codex-plugin/plugin.json` 中的 `"skills": "./skills/"` 加载�
 | Claude Code | `~/.claude/skills/` | — |
 | Codex | `~/.agents/skills/`、`~/.codex/skills/` | `<项目>/.agents/skills/` |
 
-把需要的 skill（如 `ai-ui-review`）放进上述目录，二选一：
+Cursor 要求 skill 位于 `skills/<skill-name>/SKILL.md`（**直接子目录**）。以下三种安装方式任选其一：
 
 **A — 复制（简单，无需权限；改源码后需重新复制）**
 
 ```bash
-# macOS / Linux
+# macOS / Linux — 复制单个 skill
 cp -r di-skills/skills/ai-ui-review ~/.cursor/skills/ai-ui-review
 ```
 ```powershell
-# Windows PowerShell
+# Windows PowerShell — 复制单个 skill
 Copy-Item -Recurse -Force ".\di-skills\skills\ai-ui-review" "$env:USERPROFILE\.cursor\skills\ai-ui-review"
 ```
 
-**B — 链接（推荐，单一数据源，改源码即时生效）**
+**B — 整目录链接（Cursor 推荐，新增 skill 自动出现）**
+
+把工具的 `skills/` 目录整体指向本仓库的 `skills/`，与 Claude Code 插件方式一样：**在 `di-skills/skills/` 下新建 skill 后，无需再逐个安装**。
 
 ```bash
-# macOS / Linux 软链接
+# macOS / Linux — 若 ~/.cursor/skills 已存在，先备份或清空
+rm -rf ~/.cursor/skills
+ln -s "$(pwd)/di-skills/skills" ~/.cursor/skills
+```
+```powershell
+# Windows — 若 %USERPROFILE%\.cursor\skills 已存在，先删除
+Remove-Item -Recurse -Force "$env:USERPROFILE\.cursor\skills"
+cmd /c mklink /J "%USERPROFILE%\.cursor\skills" "<仓库绝对路径>\di-skills\skills"
+
+eg:
+Remove-Item "C:\Users\xxx\.cursor\skills" -Recurse -Force
+cmd /c mklink /J "C:\Users\xxx\.cursor\skills" "d:\working\xxx\di-skills\skills"
+```
+
+> **注意**：整目录链接后，`~/.cursor/skills/` 仅包含本仓库 skill；若还需混放其他来源的 skill，改用下面的 **C — 逐个链接**。
+
+**C — 逐个 skill 链接（单一数据源；每新增 skill 需再建一条链接）**
+
+```bash
+# macOS / Linux
 ln -s "$(pwd)/di-skills/skills/ai-ui-review" ~/.cursor/skills/ai-ui-review
 ```
 ```powershell
@@ -98,11 +119,20 @@ ln -s "$(pwd)/di-skills/skills/ai-ui-review" ~/.cursor/skills/ai-ui-review
 cmd /c mklink /J "%USERPROFILE%\.cursor\skills\ai-ui-review" "<仓库绝对路径>\di-skills\skills\ai-ui-review"
 ```
 
-> 装到**全局目录**时，任何项目都能用，且不会在目标项目里留下任何文件。
+> 装到**全局目录**时，任何项目都能用，且不会在目标项目里留下任何文件。  
+> **生效时机**：链接方式下改已有 skill 内容即时反映；**新增 skill** 在文件系统上立即可见，Cursor 需**完全退出并重启**后才会重新扫描（仅新开对话不够）。
 
 ### 第 3 步：让 Agent 发现 skill
 
-安装后**重启工具或新开一个对话**，工具会重新扫描 skills 目录，加载新 skill 的 name + description。
+安装或新增 skill 后，**完全退出 Cursor 再重新打开**（Cursor 在启动时扫描 `~/.cursor/skills/`）。  
+可在侧边栏 **Customize → Skills** 确认 skill 是否已被发现。
+
+**斜杠命令 `/skill-name` 找不到？**
+
+1. 确认在 **Agent** 模式（非普通 Chat），输入 `/` 后搜索 skill 名称（如 `fund-advisor`）。
+2. 确认 **完全重启 Cursor**（Reload Window 不够），不是只新开对话。
+3. 确认 `~/.cursor/skills/<skill-name>/SKILL.md` 存在（整目录链接时用 `Get-ChildItem ~/.cursor/skills` 检查）。
+4. 设了 `disable-model-invocation: true` 的 skill 只能通过 `/skill-name` 显式调用，不会自动触发——这是预期行为。
 
 ### 第 4 步：触发使用
 
@@ -124,7 +154,7 @@ cmd /c mklink /J "%USERPROFILE%\.cursor\skills\ai-ui-review" "<仓库绝对路�
 ```bash
 cd di-skills && git pull
 ```
-用方式 B（链接）安装时更新即时生效；用方式 A（复制）需重新复制一次。
+用方式 B / C（链接）安装时更新即时生效；用方式 A（复制）需重新复制一次。
 
 ## 环境准备
 
@@ -142,9 +172,22 @@ python scripts/validate-skills.py --skill ai-ui-review  # 校验单个
 ## 新建 Skill
 
 1. 阅读 `docs/skill-authoring-guide.md` 了解规范。
-2. 参照 `templates/SKILL.md` 新建 `skills/<skill-name>/SKILL.md`（目录名 = frontmatter `name`，小写连字符）。
+2. 用脚本从模板生成（推荐）：
+
+```bash
+python scripts/new-skill.py new-page-by-copy
+python scripts/new-skill.py my-skill --title "My Skill"   # --title 仅改正文标题，不改 skill 名
+python scripts/new-skill.py my-skill --argument-hint "<目标> [选项]"
+python scripts/new-skill.py my-skill --manual-only   # 仅允许 /my-skill 显式调用
+```
+
+> skill 名称 = 第一个参数（目录名、frontmatter `name`、斜杠命令 `/name` 均来自它）。`--title` 只改 SKILL.md 里的 `# 标题`。
+
+脚本会自动填入 `name`、斜杠命令 `/my-skill`、`argument-hint` 等；生成后替换 SKILL.md 里剩余的 `{{...}}` 占位内容。
+
 3. 细节放 `references/`、脚本放 `scripts/`、输出资源放 `assets/`。
 4. 运行 `python scripts/validate-skills.py --skill <skill-name>` 校验。
+5. 若已链接到 `~/.cursor/skills/`，**完全重启 Cursor** 后新 skill 才会出现在 `/` 菜单。
 
 ## 参考
 

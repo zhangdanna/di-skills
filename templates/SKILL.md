@@ -1,6 +1,10 @@
 ---
 name: {{skill_name}}
-description: {{一句话说清「做什么 + 何时触发 + 用户会说的关键词」，第三人称，避免空泛。可写明不适用场景以避免误触发。}}
+description: >
+  {{一句话说清「做什么 + 何时触发 + 用户会说的关键词」，第三人称，避免空泛。可写明不适用场景以避免误触发。}}
+  也可用命令 `/{{skill_name}} {{argument_hint}}` 直接调用。
+argument-hint: "{{argument_hint}}"
+# disable-model-invocation: true  # 可选：仅允许 /{{skill_name}} 显式调用；低频/高危 skill 建议开启
 ---
 
 # {{Skill 标题}}
@@ -13,10 +17,26 @@ description: {{一句话说清「做什么 + 何时触发 + 用户会说的关�
 
 {{声明主模式（Tool Wrapper / Generator / Reviewer / Inversion / Pipeline），必要时标注次模式。}}
 
+## 命令用法
+
+支持斜杠命令直接调用（Cursor Agent 输入 `/` 搜索 `{{skill_name}}`）：
+
+```
+/{{skill_name}} {{argument_hint}}
+```
+
+- `{{argument_hint}}`：{{必填参数含义}}
+- {{可选参数}}：{{含义}}
+- 示例：
+  - `/{{skill_name}} {{示例 1}}`
+  - `/{{skill_name}} {{示例 2}}`
+
+无参数直接输入 `/{{skill_name}}` 时，{{回到哪一步 / 询问什么}}。
+
 ## When to Use
 
 - [触发场景 / 用户会说的话]
-- [另一个触发场景]
+- 使用命令 `/{{skill_name}} {{argument_hint}}` 显式调用
 
 When NOT to use：
 

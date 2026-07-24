@@ -54,11 +54,24 @@ skill-name/
 ---
 name: skill-name          # 必需，小写连字符，= 目录名，≤64 字符
 description: ...           # 必需，≤1024 字符，只写「做什么 + 何时用 + 关键词」
+argument-hint: "..."       # 可选，斜杠命令参数提示（Cursor `/` 菜单展示）
+disable-model-invocation: true  # 可选，仅允许 /skill-name 显式调用
 ---
 ```
 
 **校验器只允许以下字段**（其余会报错）：
 `name`、`description`、`license`、`compatibility`、`metadata`、`allowed-tools`、`disable-model-invocation`、`argument-hint`。
+
+### 斜杠命令（Cursor `/skill-name`）
+
+新建 skill 时，模板 `templates/SKILL.md` 已预留命令相关占位，替换 `{{skill_name}}` 后应包含：
+
+1. **description** 末尾写明：`也可用命令 /skill-name <参数> 直接调用。`
+2. **argument-hint**：参数占位提示，如 `"<页面路径> [仅查:类别]"`
+3. **正文「命令用法」**：命令格式、参数说明、示例（参照 `ai-ui-review`、`fund-advisor`）
+4. **disable-model-invocation**（按需）：低频/高危 skill 设为 `true`，禁止自动触发，只允许斜杠显式调用
+
+> Cursor 在**启动时**扫描 `~/.cursor/skills/`，新增 skill 后需完全重启 Cursor；`/skill-name` 仅在 **Agent** 模式可用。
 
 ### description 是触发规则，不是简介
 
@@ -73,7 +86,7 @@ description: ...           # 必需，≤1024 字符，只写「做什么 + 何�
 
 ## 四、正文标准骨架
 
-参照 `templates/SKILL.md`：
+用 `python scripts/new-skill.py <name>` 从 `templates/SKILL.md` 生成骨架（自动填入 `name`、斜杠命令、`argument-hint`）；或手动复制模板。骨架包含：
 
 - **Overview**：一句话能力说明
 - **设计模式**：声明主/次模式
@@ -134,6 +147,8 @@ python scripts/validate-skills.py --skill <name>  # 校验单个
 
 - [ ] 目录名 = `name`，小写连字符
 - [ ] `description` 能独立表达触发条件，含真实关键词，不含完整工作流
+- [ ] 需要斜杠命令时：`description` 含 `/skill-name`、`argument-hint` 与正文「命令用法」已填写
+- [ ] 低频/高危 skill 已设 `disable-model-invocation: true`（仅显式 `/skill-name` 调用）
 - [ ] frontmatter 无多余字段
 - [ ] SKILL.md ≤ 500 行，细节已拆到 `references/`
 - [ ] references 一级链接、无大段与 SKILL.md 重复
