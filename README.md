@@ -21,6 +21,7 @@ di-skills/
 │   └── validate-skills.py        # skill 规范校验脚本
 ├── docs/
 │   └── skill-authoring-guide.md  # 技能编写规范（含行业出处）
+├── UI规范走查.md                  # UI 规范走查原始清单（前端规范源文档）
 ├── requirements.txt              # 校验脚本依赖（pyyaml）
 └── README.md
 ```
@@ -30,6 +31,7 @@ di-skills/
 | Skill | 说明 |
 |-------|------|
 | **ai-ui-review** | 对前端页面/组件执行 UI 规范走查，按文案/数值/表单/布局/交互/兼容/容错/国际化逐项检查，输出结构化走查报告 |
+| **backup-private-npm-packages** | 备份即将停更的私有 npm scope 包（如 `@bairong`）：从 Git 导出对应版本源码、从 `node_modules` 打 tarball、生成 manifest 与 backup.md，产出源码 + tarball 双层离线备份 |
 | **fund-advisor** | 对基金/理财标的做买入·持有·卖出投研分析，结合国际形势、行业景气、基金基本面，给出带置信度/理由/风险/止盈止损的倾向结论（仅供参考，不构成投资建议） |
 | **feature-by-reference** | 参考现有模块/需求快速开发结构相似的新需求（PC 端）：分析参考模块结构、按项目约定生成文件与路由、适配接口/字段/交互差异，完成后可选转交组件提取重构 |
 | **refactor-extract** | 对项目/模块做组件提取、工具函数封装与通用逻辑（Hooks）抽象，提取前先出方案供确认；可独立使用，也是 feature-by-reference 的重构子能力 |

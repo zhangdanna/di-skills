@@ -1,0 +1,81 @@
+{
+  "scope": "@bairong",
+  "backupRoot": "backup",
+  "packages": [
+    {
+      "name": "@bairong/bdx-pm",
+      "version": "1.2.12",
+      "git": "http://git.100credit.cn/fe/public/bdx/bdx-pm.git",
+      "repoKey": "bdx-pm",
+      "folder": "bdx-pm"
+    },
+    {
+      "name": "@bairong/bdx-ui",
+      "version": "3.10.9",
+      "git": "http://git.100credit.cn/fe/public/bdx/bdx-ui.git",
+      "repoKey": "bdx-ui",
+      "folder": "bdx-ui"
+    },
+    {
+      "name": "@bairong/bdx-util",
+      "version": "2.5.0",
+      "git": "http://git.100credit.cn/fe/public/bdx/bdx-util.git",
+      "repoKey": "bdx-util",
+      "folder": "bdx-util"
+    },
+    {
+      "name": "@bairong/bdx-transform",
+      "version": "0.2.0",
+      "git": "http://git.100credit.cn/fe/public/bdx/bdx-transform.git",
+      "repoKey": "bdx-transform",
+      "folder": "bdx-transform"
+    },
+    {
+      "name": "@bairong/uxd-tools",
+      "version": "1.2.6",
+      "git": "http://git.100credit.cn/fe/public/uxd/uxd-tools.git",
+      "repoKey": "uxd-tools",
+      "folder": "uxd-tools"
+    },
+    {
+      "name": "@bairong/Recharts",
+      "version": "0.3.0",
+      "git": "http://git.100credit.cn/fe/public/bdx/wecharts.git",
+      "repoKey": "wecharts",
+      "folder": "Recharts",
+      "branch": "recharts"
+    },
+    {
+      "name": "@bairong/timo-core",
+      "version": "0.2.0",
+      "git": "http://git.100credit.cn/fe/public/bdx/timo.git",
+      "repoKey": "timo",
+      "folder": "timo-core",
+      "monorepoPath": "packages/core"
+    },
+    {
+      "name": "@bairong/timo-antd",
+      "version": "0.8.0",
+      "git": "http://git.100credit.cn/fe/public/bdx/timo.git",
+      "repoKey": "timo",
+      "folder": "timo-antd",
+      "monorepoPath": "packages/antd"
+    },
+    {
+      "name": "@bairong/timo-render-react",
+      "version": "0.9.0",
+      "git": "http://git.100credit.cn/fe/public/bdx/timo.git",
+      "repoKey": "timo",
+      "folder": "timo-render-react",
+      "monorepoPath": "packages/render-react"
+    },
+    {
+      "name": "@bairong/timo-transform",
+      "version": "0.4.0",
+      "git": "http://git.100credit.cn/fe/public/bdx/timo.git",
+      "repoKey": "timo",
+      "folder": "timo-transform",
+      "monorepoPath": "packages/transform"
+    }
+  ]
+}
